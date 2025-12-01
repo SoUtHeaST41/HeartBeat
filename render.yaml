@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: love-heart-danmaku
+    env: node
+    plan: free
+    buildCommand: cd server && npm ci
+    startCommand: node server.js
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DANMAKU_TOKEN
+        generateValue: true
